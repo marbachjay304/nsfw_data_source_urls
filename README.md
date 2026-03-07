@@ -11,7 +11,7 @@ This work inspired by [nsfw_data_scrapper](https://github.com/alexkimxyz/nsfw_da
 
 In folder `raw_data` you will find different `txt` files each of them contains list of URLs, here some stats for this set:
 
-- **159** different categories
+- **153** different categories
 - in total **1 589 331** URLs
 - after downloading and cleaning it's possible to have ~ **500GB** or in other words ~ **1 300 000** of NSFW images
 
@@ -146,12 +146,6 @@ In folder `raw_data` you will find different `txt` files each of them contains l
 | urls_illegal-taboo_bestiality.txt                            |       0        |
 | urls_illegal-taboo_incest.txt                                |      3816      |
 | urls_illegal-taboo_voyeurism.txt                             |      439       |
-| urls_lgbt_bisexual.txt                                       |      1244      |
-| urls_lgbt_crossdressing.txt                                  |      2443      |
-| urls_lgbt_gay.txt                                            |     19812      |
-| urls_lgbt_lesbian.txt                                        |      5179      |
-| urls_lgbt_transgender.txt                                    |      719       |
-| urls_lgbt_transsexual.txt                                    |     13106      |
 | urls_literary.txt                                            |      1953      |
 | urls_locations_man-made.txt                                  |      3869      |
 | urls_locations_nature.txt                                    |      3831      |
