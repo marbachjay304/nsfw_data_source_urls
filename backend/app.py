@@ -64,7 +64,7 @@ def generate_uncensored_content():
         return jsonify(result_data), 200
 
     except requests.exceptions.RequestException as e:
-         return jsonify({"error": f"Failed to communicate with GPU backend: {str(e)}"}), 502
+         return jsonify({"error": "Failed to communicate with GPU backend."}), 502
     except Exception as e:
         return jsonify({"error": f"An unexpected error occurred: {str(e)}"}), 500
 
