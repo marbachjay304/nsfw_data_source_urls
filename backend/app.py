@@ -5,7 +5,8 @@ import requests
 import os
 import uuid
 
-app = Flask(__name__)
+# Serve frontend static files from the root path
+app = Flask(__name__, static_folder='../frontend', static_url_path='')
 
 # Backend configurations
 GPU_INFERENCE_URL = os.environ.get("GPU_BACKEND_URL", "http://localhost:5000/generate")
@@ -15,6 +16,10 @@ BUCKET_NAME = f"{PROJECT_ID}-uncensored-media"
 # Setup Google Cloud Clients
 storage_client = storage.Client()
 db = firestore.Client()
+
+@app.route('/')
+def index():
+    return app.send_static_file('index.html')
 
 @app.route('/health', methods=['GET'])
 def health_check():
