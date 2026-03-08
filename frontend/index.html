@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Naughty Character</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="mainVideo" autoplay loop muted playsinline style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:-1">
+  <source src="default2.mp4" type="video/mp4">
+</video>
+<div class="character-model" id="character"></div>
+<script src="characterInteractionManager.js"></script>
+<script src="timelineRunner.js"></script>
+<script>
+const fullFilthTimeline = [
+  { time: 0, action: "startLooking" },
+  { time: 1, action: "startWriting" },
+  { time: 2, action: "exposeBody" },
+  { time: 3, action: "simulateTouch" },
+  { time: 5, action: "startMoving" },
+  { time: 6, action: "startLooking" },
+  { time: 7, action: "simulateTouch" },
+  { time: 9, action: "startWriting" },
+  { time: 10, action: "startMoving" },
+  { time: 11, action: "simulateTouch" },
+  { time: 13, action: "startLooking" },
+  { time: 14, action: "simulateTouch" },
+  { time: 16, action: "startMoving" },
+  { time: 17, action: "startWriting" },
+  { time: 18, action: "simulateTouch" },
+  { time: 20, action: "resetCharacter" }
+];
+function runFullFilthTimeline() {
+  fullFilthTimeline.forEach(item => {
+    setTimeout(() => {
+      if (CharacterInteractionManager[item.action]) {
+        CharacterInteractionManager[item.action]();
+      }
+    }, item.time * 1000);
+  });
+}
+setInterval(runFullFilthTimeline, 21000);
+runFullFilthTimeline();
+document.addEventListener("keydown", e => {
+  const keyMap = { l: "startLooking", w: "startWriting", m: "startMoving", e: "exposeBody", t: "simulateTouch", r: "resetCharacter", i: "instantTease" };
+  if (keyMap[e.key]) {
+    if (keyMap[e.key] === "instantTease") {
+      CharacterInteractionManager.exposeBody();
+      setTimeout(() => CharacterInteractionManager.simulateTouch(), 500);
+      setTimeout(() => CharacterInteractionManager.startLooking(), 1500);
+      setTimeout(() => CharacterInteractionManager.startMoving(), 2500);
+      setTimeout(() => CharacterInteractionManager.resetCharacter(), 4000);
+    } else {
+      CharacterInteractionManager[keyMap[e.key]]();
+    }
+  }
+});
+const charEl = document.querySelector('.character-model');
+if(charEl){
+  charEl.addEventListener("mouseenter", () => {
+    CharacterInteractionManager.startLooking();
+    setTimeout(() => CharacterInteractionManager.simulateTouch(), 700);
+  });
+  charEl.addEventListener("mouseleave", () => {
+    CharacterInteractionManager.resetCharacter();
+  });
+}
+</script>
+</body>
+</html>

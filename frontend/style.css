@@ -1,0 +1,17 @@
+.character-model {
+  width: 200px;
+  height: 400px;
+  background: url('character.png') center/contain no-repeat;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s ease;
+  z-index: 10;
+}
+.character-model.writing { transform: translate(-50%, -50%) translateX(10px) rotate(-2deg); }
+.character-model.looking { transform: translate(-50%, -50%) scale(1.05); }
+.character-model.moving { transform: translate(-50%, calc(-50% - 10px)); }
+.character-model.nsfw-expose { opacity: 0; pointer-events: none; }
+.character-model.nsfw-touch { animation: touchCycle 1s infinite alternate; }
+@keyframes touchCycle { 0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); } 50% { transform: translate(-50%, -50%) scale(1.05) rotate(2deg); } 100% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); } }
